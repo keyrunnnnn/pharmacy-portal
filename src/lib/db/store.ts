@@ -30,33 +30,60 @@ import type { AdminSession } from "@/lib/auth";
 import { buildInitialSeedData, type LocalStoreData } from "./seed";
 import { generateEnquiryCode, isStockStale } from "@/lib/utils";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const BASE_WRITABLE_DIR = IS_VERCEL ? "/tmp/pharmacy-portal" : process.cwd();
+const DATA_DIR = path.join(BASE_WRITABLE_DIR, "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
-export const PRIVATE_STORAGE_DIR = path.join(process.cwd(), "storage", "private");
-export const PUBLIC_UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
+export const PRIVATE_STORAGE_DIR = path.join(BASE_WRITABLE_DIR, "storage", "private");
+export const PUBLIC_UPLOADS_DIR = IS_VERCEL
+  ? path.join(BASE_WRITABLE_DIR, "uploads")
+  : path.join(process.cwd(), "public", "uploads");
 
-function ensureDirs(): void {
-  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (!fs.existsSync(PRIVATE_STORAGE_DIR)) fs.mkdirSync(PRIVATE_STORAGE_DIR, { recursive: true });
-  if (!fs.existsSync(PUBLIC_UPLOADS_DIR)) fs.mkdirSync(PUBLIC_UPLOADS_DIR, { recursive: true });
+let memoryStore: LocalStoreData | null = null;
+
+function ensureDirs(): boolean {
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(PRIVATE_STORAGE_DIR)) fs.mkdirSync(PRIVATE_STORAGE_DIR, { recursive: true });
+    if (!fs.existsSync(PUBLIC_UPLOADS_DIR)) fs.mkdirSync(PUBLIC_UPLOADS_DIR, { recursive: true });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function readStore(): LocalStoreData {
-  ensureDirs();
-  if (!fs.existsSync(STORE_PATH)) {
-    const initial = buildInitialSeedData();
-    writeStore(initial);
-    return initial;
+  if (!ensureDirs()) {
+    if (!memoryStore) memoryStore = buildInitialSeedData();
+    return memoryStore;
   }
-  const raw = fs.readFileSync(STORE_PATH, "utf8");
-  return JSON.parse(raw) as LocalStoreData;
+  try {
+    if (!fs.existsSync(STORE_PATH)) {
+      const initial = memoryStore ?? buildInitialSeedData();
+      memoryStore = initial;
+      writeStore(initial);
+      return initial;
+    }
+    const raw = fs.readFileSync(STORE_PATH, "utf8");
+    const parsed = JSON.parse(raw) as LocalStoreData;
+    memoryStore = parsed;
+    return parsed;
+  } catch {
+    if (!memoryStore) memoryStore = buildInitialSeedData();
+    return memoryStore;
+  }
 }
 
 function writeStore(data: LocalStoreData): void {
-  ensureDirs();
-  const tmpPath = `${STORE_PATH}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  fs.renameSync(tmpPath, STORE_PATH);
+  memoryStore = data;
+  if (!ensureDirs()) return;
+  try {
+    const tmpPath = `${STORE_PATH}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
+    fs.renameSync(tmpPath, STORE_PATH);
+  } catch {
+    // Graceful fallback to in-memory store on read-only serverless runtimes
+  }
 }
 
 function newId(prefix: string): string {
