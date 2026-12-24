@@ -219,8 +219,8 @@ export function MedicineCard({
 
       {/* Pricing & CTA */}
       <div className="mt-auto pt-3 border-t border-[#F1F5F3] mt-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+          <div className="min-w-0">
             <span className="text-lg font-bold text-[#075B43]">
               {formatINR(medicine.selling_price)}
             </span>

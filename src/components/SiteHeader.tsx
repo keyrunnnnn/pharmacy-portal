@@ -68,16 +68,16 @@ export function SiteHeader({ bundle }: { bundle: PharmacyBundle }) {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 focus:outline-none"
+            className="flex items-center gap-2 min-w-0 shrink focus:outline-none"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#075B43] text-white shadow-xs">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#075B43] text-white shadow-xs">
               <Cross className="h-5 w-5" strokeWidth={2.5} />
             </div>
-            <div className="leading-tight">
-              <span className="block text-[15px] font-bold text-[#075B43] tracking-tight">
+            <div className="leading-tight min-w-0">
+              <span className="block text-[14px] sm:text-[15px] font-bold text-[#075B43] tracking-tight truncate max-w-[165px] sm:max-w-none">
                 {displayName}
               </span>
-              <span className="hidden sm:block text-[11px] text-[#64748B]">
+              <span className="hidden sm:block text-[11px] text-[#64748B] truncate">
                 {profile.city
                   ? `${profile.city}${profile.state ? `, ${profile.state}` : ""}`
                   : t.nav.subtitleFallback}
@@ -163,8 +163,8 @@ export function SiteHeader({ bundle }: { bundle: PharmacyBundle }) {
 
       {/* Trust Strip (strictly from real admin-managed data) */}
       <div className="border-b border-[#D5E7DE] bg-[#F1F8F4]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-1.5 px-4 py-1.5 text-[11.5px] sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-x-4 px-4 py-1.5 text-[11px] sm:text-[11.5px] sm:px-6 lg:px-8 overflow-x-auto whitespace-nowrap">
+          <div className="flex items-center gap-x-4 shrink-0">
             <Link
               href="/licence"
               className="inline-flex items-center gap-1.5 text-[#075B43] hover:underline"

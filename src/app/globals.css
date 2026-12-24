@@ -17,11 +17,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background-color: #f8faf9;
   color: #1f2937;
+  overflow-x: hidden;
   font-family: var(--font-inter), "Inter", var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

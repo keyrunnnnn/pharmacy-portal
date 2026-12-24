@@ -78,17 +78,17 @@ export function HomeClient({
         <div className="relative overflow-hidden rounded-3xl bg-[#075B43] text-white shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             {/* Left Copy + Search */}
-            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-5 relative z-10">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/20 px-3.5 py-1 text-xs font-medium text-[#DDF4EC]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#7DE0BA]" />
-                <span>
+            <div className="lg:col-span-7 p-5 sm:p-10 lg:p-12 space-y-4 sm:space-y-5 relative z-10 min-w-0">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] sm:text-xs font-medium text-[#DDF4EC] max-w-full">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#7DE0BA] shrink-0" />
+                <span className="truncate">
                   {profile.city
                     ? `${displayName} · ${profile.city}`
                     : t.home.heroBadgeFallback}
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.12] tracking-tight text-white">
+              <h1 className="text-[26px] sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight text-white">
                 {t.home.heroHeadline}
               </h1>
 
