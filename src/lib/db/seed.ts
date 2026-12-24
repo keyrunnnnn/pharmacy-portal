@@ -81,7 +81,7 @@ export function buildInitialSeedData(): LocalStoreData {
     google_maps_directions_url: "https://maps.google.com/?q=Jaipur,Rajasthan,India",
     storefront_image_url: "/images/storefront-sample.jpg",
     hero_image_url: "/images/hero-pharmacy.jpg",
-    is_sample_inventory: true,
+    is_sample_inventory: false,
     last_inventory_update_at: isoDaysAgo(1),
     stale_threshold_days: 7,
     created_at: now,

@@ -131,15 +131,15 @@ export async function verifyAdminCredentials(
 
   // Local authentication via environment variables
   const configuredEmail = (process.env.ADMIN_EMAIL || "admin@pharmacy.local").trim().toLowerCase();
-  const configuredPassword = process.env.ADMIN_PASSWORD || "";
-  const configuredName = process.env.ADMIN_NAME || "Pharmacy Administrator";
+  const configuredPassword = (process.env.ADMIN_PASSWORD || "").trim();
+  const configuredName = (process.env.ADMIN_NAME || "Pharmacy Administrator").trim();
 
   if (!configuredPassword) {
-    return null;
+    throw new Error("Server ADMIN_PASSWORD environment variable is not set. Add it in Vercel and redeploy.");
   }
 
   const emailMatch = safeStringEqual(normalizedEmail, configuredEmail);
-  const passMatch = safeStringEqual(password, configuredPassword);
+  const passMatch = safeStringEqual(password.trim(), configuredPassword);
   if (!emailMatch || !passMatch) return null;
 
   return {
